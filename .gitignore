@@ -1,0 +1,9 @@
+# DevBox has no build step and no dependencies, so there is very little to ignore.
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+__pycache__/
+# Screenshots in docs/screenshots are committed on purpose: the README links to them.

@@ -1,0 +1,52 @@
+{
+  "name": "devbox",
+  "version": "1.0.0",
+  "description": "A local-first developer toolbox: JSON, JWT, Base64, URL, regex, UUID, hashing, timestamps, HTTP, Markdown and QR codes — running entirely in your browser, with no build step and no dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "hope8hope",
+  "homepage": "https://github.com/hope8hope/devbox#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hope8hope/devbox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hope8hope/devbox/issues"
+  },
+  "private": false,
+  "keywords": [
+    "developer-tools",
+    "json-formatter",
+    "jwt-decoder",
+    "base64",
+    "regex-tester",
+    "uuid",
+    "hashing",
+    "qr-code",
+    "local-first",
+    "offline",
+    "no-dependencies"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node tests/run.js",
+    "serve": "python serve.py",
+    "serve:node": "node --version && echo \"Use any static server, e.g. npx serve . or python serve.py\"",
+    "proxy": "node server/proxy.mjs",
+    "check": "node tests/run.js && node --check server/proxy.mjs && node --check server/ssrf.mjs"
+  },
+  "files": [
+    "index.html",
+    "src",
+    "server",
+    "serve.py",
+    "tests",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {},
+  "devDependencies": {}
+}

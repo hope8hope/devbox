@@ -1,0 +1,168 @@
+/*
+ * Design tokens.
+ *
+ * One place for colour, type, spacing and motion. Dark is the default because
+ * that is where developer tools live; light is a first-class theme, not an
+ * afterthought, and both are driven by `data-theme` on <html>.
+ */
+
+:root {
+  /* Type ------------------------------------------------------------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "JetBrains Mono", "Cascadia Mono",
+    Menlo, Consolas, "Liberation Mono", monospace;
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --editor-font-size: 13px;
+
+  /* Space ------------------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Shape ------------------------------------------------------------ */
+  --radius-sm: 5px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* Motion ----------------------------------------------------------- */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --fast: 120ms var(--ease);
+  --normal: 200ms var(--ease);
+
+  /* Layout ----------------------------------------------------------- */
+  --sidebar-width: 232px;
+  --sidebar-width-collapsed: 60px;
+  --topbar-height: 60px;
+
+  /* Accent palette --------------------------------------------------- */
+  --accent-blue: #4c8dff;
+  --accent-violet: #a371f7;
+  --accent-green: #3fb950;
+  --accent-amber: #e3a008;
+  --accent-rose: #f76e8b;
+}
+
+/* Dark ---------------------------------------------------------------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0a0e14;
+  --bg-pattern: #0d1219;
+  --surface: #10151d;
+  --surface-2: #151c26;
+  --surface-3: #1b2430;
+  --surface-hover: #1a222d;
+  --border: #202a36;
+  --border-strong: #2c3846;
+  --border-focus: color-mix(in srgb, var(--accent) 60%, transparent);
+
+  --text: #e8eef6;
+  --text-muted: #93a1b1;
+  --text-faint: #63717f;
+  --text-inverse: #06090d;
+
+  --success: #3fb950;
+  --success-bg: color-mix(in srgb, #3fb950 14%, transparent);
+  --warning: #d29922;
+  --warning-bg: color-mix(in srgb, #d29922 14%, transparent);
+  --danger: #f85149;
+  --danger-bg: color-mix(in srgb, #f85149 14%, transparent);
+  --info: #58a6ff;
+  --info-bg: color-mix(in srgb, #58a6ff 14%, transparent);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow: 0 4px 16px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.6);
+
+  /* Syntax */
+  --syntax-key: #79c0ff;
+  --syntax-string: #7ee787;
+  --syntax-number: #ffab70;
+  --syntax-boolean: #d2a8ff;
+  --syntax-null: #8b98a8;
+  --syntax-punct: #7d8998;
+  --highlight: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* Light --------------------------------------------------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f4f6f9;
+  --bg-pattern: #eef1f6;
+  --surface: #ffffff;
+  --surface-2: #f7f9fb;
+  --surface-3: #eef1f5;
+  --surface-hover: #f0f3f7;
+  --border: #dde3ea;
+  --border-strong: #c6cfd9;
+
+  --text: #16202b;
+  --text-muted: #5a6875;
+  --text-faint: #8a97a4;
+  --text-inverse: #ffffff;
+
+  --success: #1a7f37;
+  --success-bg: color-mix(in srgb, #1a7f37 10%, transparent);
+  --warning: #9a6700;
+  --warning-bg: color-mix(in srgb, #9a6700 10%, transparent);
+  --danger: #cf222e;
+  --danger-bg: color-mix(in srgb, #cf222e 10%, transparent);
+  --info: #0969da;
+  --info-bg: color-mix(in srgb, #0969da 10%, transparent);
+
+  --shadow-sm: 0 1px 2px rgb(31 41 55 / 0.08);
+  --shadow: 0 6px 20px rgb(31 41 55 / 0.1);
+  --shadow-lg: 0 24px 56px rgb(31 41 55 / 0.18);
+
+  --syntax-key: #0550ae;
+  --syntax-string: #0a7b34;
+  --syntax-number: #953800;
+  --syntax-boolean: #8250df;
+  --syntax-null: #6e7781;
+  --syntax-punct: #6e7781;
+  --highlight: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* Accents -------------------------------------------------------------- */
+:root { --accent: var(--accent-blue); }
+:root[data-accent="violet"] { --accent: var(--accent-violet); }
+:root[data-accent="green"] { --accent: var(--accent-green); }
+:root[data-accent="amber"] { --accent: var(--accent-amber); }
+:root[data-accent="rose"] { --accent: var(--accent-rose); }
+
+:root {
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-softer: color-mix(in srgb, var(--accent) 9%, transparent);
+  --accent-strong: color-mix(in srgb, var(--accent) 84%, black);
+  --on-accent: #05121f;
+}
+
+:root[data-accent="amber"] { --on-accent: #1c1400; }
+:root[data-theme="light"] { --on-accent: #ffffff; }
+:root[data-theme="light"][data-accent="amber"] { --on-accent: #1c1400; }
+
+/* Density -------------------------------------------------------------- */
+:root[data-density="compact"] {
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 14px;
+  --space-6: 16px;
+  --topbar-height: 52px;
+}

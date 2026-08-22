@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="blue" data-density="comfortable">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src *; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>DevBox — local-first developer utilities</title>
+    <meta
+      name="description"
+      content="A developer toolbox that runs entirely in your browser: JSON, JWT, Base64, URL, regex, UUID, hashing, timestamps, HTTP, Markdown and QR codes."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234c8dff'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='19' font-weight='800' text-anchor='middle' fill='%2305121f'%3ED%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="src/styles/tokens.css" />
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/layout.css" />
+    <link rel="stylesheet" href="src/styles/components.css" />
+    <link rel="stylesheet" href="src/styles/tools.css" />
+    <script>
+      // Apply the saved theme before first paint so the app never flashes.
+      try {
+        var saved = JSON.parse(localStorage.getItem('devbox:settings') || '{}');
+        var theme = saved.theme || 'system';
+        var dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (saved.accent) root.dataset.accent = saved.accent;
+        if (saved.density) root.dataset.density = saved.density;
+        if (saved.fontSize) root.style.setProperty('--editor-font-size', saved.fontSize + 'px');
+      } catch (error) {
+        /* defaults are already on <html> */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <div style="display: grid; place-items: center; height: 100vh; color: #8b98a8; font: 14px system-ui">
+        Loading DevBox…
+      </div>
+    </div>
+    <noscript>
+      <div style="padding: 40px; font: 15px/1.6 system-ui; color: #e8eef6">
+        <h1>DevBox needs JavaScript</h1>
+        <p>
+          Every tool runs locally in your browser, which means the browser has to run the code. Nothing
+          is sent to a server — there is no server.
+        </p>
+      </div>
+    </noscript>
+    <script type="module">
+      import { start } from './src/app.js';
+      start();
+    </script>
+  </body>
+</html>

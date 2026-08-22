@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18', '20', '22']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Run the test suite
+        run: node tests/run.js
+
+      - name: Syntax check the proxy
+        run: |
+          node --check server/proxy.mjs
+          node --check server/ssrf.mjs
+
+  no-dependencies:
+    name: Still dependency free
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fail if a dependency sneaks in
+        run: |
+          if [ -f package-lock.json ] || [ -d node_modules ]; then
+            echo "DevBox ships no dependencies; package-lock.json / node_modules must not exist."
+            exit 1
+          fi
+          deps=$(node -p "Object.keys(require('./package.json').dependencies || {}).length + Object.keys(require('./package.json').devDependencies || {}).length")
+          if [ "$deps" != "0" ]; then
+            echo "package.json declares $deps dependencies; DevBox is meant to have none."
+            exit 1
+          fi
+          echo "No dependencies. Good."
+
+      - name: Fail on imports from outside the repo
+        run: |
+          # Every import must be a relative path or a node: builtin. No CDNs,
+          # no bare package specifiers, nothing to install.
+          if grep -rhoE "from ['\"][^'\"]+['\"]" --include='*.js' --include='*.mjs' src server tests \
+            | grep -vE "from ['\"](\.{1,2}/|node:)" ; then
+            echo "Found an import that is neither relative nor a node: builtin."
+            exit 1
+          fi
+          echo "Every import is relative or a node: builtin."
